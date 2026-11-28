@@ -2,17 +2,17 @@ import { authClient } from './auth-client';
 import { apiBaseUrl } from './env';
 import Constants from 'expo-constants';
 
-function getHeaders(headers?: HeadersInit): HeadersInit {
+async function getHeaders(headers?: HeadersInit): Promise<HeadersInit> {
   return {
     ...headers,
-    Cookie: authClient.getCookie(),
+    Cookie: await authClient.getCookie(),
   };
 }
 
 export async function customFetch<T>(url: string, options: RequestInit): Promise<T> {
   const requestInit: RequestInit = {
     ...options,
-    headers: getHeaders({
+    headers: await getHeaders({
       ...options.headers,
       ...(Constants.expoConfig?.version ? { 'X-App-Version': Constants.expoConfig.version } : {}),
     }),
