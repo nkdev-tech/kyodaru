@@ -15,17 +15,17 @@
     "db:migrate:local": "wrangler d1 migrations apply kyodaru --local"
   },
   "dependencies": {
-    "@better-auth/expo": "^1.6.19",
+    "@better-auth/expo": "^1.7.27",
     "@google/genai": "^2.8.0",
     "@hono/swagger-ui": "^0.6.1",
     "@hono/zod-openapi": "^1.4.0",
     "@sentry/cloudflare": "^10.69.0",
     "@sentry/hono": "^10.70.0",
-    "better-auth": "^1.6.25",
+    "better-auth": "^1.7.27",
     "drizzle-orm": "^0.45.2",
-    "hono": "^4.12.23",
+    "hono": "^4.13.19",
     "semver": "^7.8.5",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.16",
@@ -35,7 +35,7 @@
     "dotenv": "^17.4.2",
     "drizzle-kit": "^0.31.10",
     "tsx": "^4.22.4",
-    "vitest": "^4.1.7",
+    "vitest": "^4.1.12",
     "wrangler": "^4.95.0"
   }
 }
