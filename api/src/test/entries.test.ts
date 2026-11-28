@@ -255,13 +255,15 @@ describe('entries', () => {
       { ...env, GEMINI_API_KEY: 'dummy-key' },
     )
     expect(res.status).toBe(500)
-    expect(captureException).toHaveBeenCalledWith(error, {
-      extra: {
-        name: 'ApiError',
-        message: 'API key not valid',
-        status: 400,
+    expect(captureException).toHaveBeenCalledWith(
+      new Error('Gemini API error'),
+      {
+        tags: {
+          name: 'ApiError',
+          status: '400',
+        },
       },
-    })
+    )
     expect(consoleErrorSpy).toHaveBeenCalledWith({
       name: 'ApiError',
       message: 'API key not valid',
@@ -293,13 +295,15 @@ describe('entries', () => {
       { ...env, GEMINI_API_KEY: 'dummy-key' },
     )
     expect(res.status).toBe(500)
-    expect(captureException).toHaveBeenCalledWith(error, {
-      extra: {
-        name: 'Error',
-        message: 'unexpected',
-        status: undefined,
+    expect(captureException).toHaveBeenCalledWith(
+      new Error('Unexpected error'),
+      {
+        tags: {
+          name: 'Error',
+          status: undefined,
+        },
       },
-    })
+    )
     expect(consoleErrorSpy).toHaveBeenCalledWith({
       name: 'Error',
       message: 'unexpected',
