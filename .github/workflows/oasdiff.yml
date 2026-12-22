@@ -65,7 +65,7 @@ jobs:
           else
             echo "bumped=false" >> "$GITHUB_OUTPUT"
           fi
-      - uses: oasdiff/oasdiff-action/breaking@0546e2ebdc9d3589d594cfcef445c61ca02cabf1 # v0.2.0
+      - uses: oasdiff/oasdiff-action/breaking@df67b70d103a126bd04891f9cbe153c9b960fdc6 # v0.2.7
         if: steps.version-check.outputs.bumped == 'false'
         with:
           base: base-spec.json
